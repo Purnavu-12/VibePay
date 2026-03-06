@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibePay – Test Checkout</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f5f7;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #fff; border-radius: 14px; padding: 40px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08);
+      width: 400px; max-width: 92vw; text-align: center;
+    }
+    h1 { font-size: 26px; margin-bottom: 6px; color: #1a1a2e; }
+    p  { font-size: 14px; color: #666; margin-bottom: 28px; }
+    .field { text-align: left; margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 4px; }
+    input {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid #ddd; font-size: 14px;
+    }
+    button {
+      margin-top: 8px; width: 100%; padding: 14px;
+      background: #635bff; color: #fff; font-size: 16px; font-weight: 600;
+      border: none; border-radius: 8px; cursor: pointer;
+    }
+    button:hover { background: #5147e5; }
+    #result {
+      margin-top: 20px; font-size: 14px; color: #333;
+      white-space: pre-wrap; text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🚀 VibePay Test</h1>
+    <p>Test the checkout SDK below</p>
+
+    <div class="field">
+      <label>Amount ($)</label>
+      <input id="amount" type="number" value="25.00" step="0.01" min="0.50" />
+    </div>
+    <div class="field">
+      <label>Project ID</label>
+      <input id="projectId" type="text" value="proj_test_123" />
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input id="email" type="email" value="dev@example.com" />
+    </div>
+
+    <button onclick="runCheckout()">Open Checkout</button>
+
+    <div id="result"></div>
+  </div>
+
+  <!-- Load the VibePay SDK -->
+  <script src="/vibepay.js"></script>
+  <script>
+    async function runCheckout() {
+      var result = document.getElementById("result");
+      result.textContent = "Opening checkout…";
+
+      try {
+        var res = await VibePay.checkout({
+          amount:    parseFloat(document.getElementById("amount").value),
+          projectId: document.getElementById("projectId").value,
+          email:     document.getElementById("email").value,
+        });
+        result.textContent = JSON.stringify(res, null, 2);
+      } catch (err) {
+        result.textContent = "Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
