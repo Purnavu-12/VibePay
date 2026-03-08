@@ -352,7 +352,7 @@ vercel
 
 Set the environment variables in the Vercel dashboard under **Settings → Environment Variables**.
 
-### Other Platforms
+### Other Platforms (Few change are needed to be do)
 
 The app is a standard Next.js application. It can be deployed on any platform that supports Next.js:
 
