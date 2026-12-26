@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - name: Deterministic checks (boundaries, secret/live-key scan, tsc, eslint)
+        run: node scripts/check.mjs
+      - name: Planted-fault self-test
+        run: node scripts/planted-fault-test.mjs
+      - name: Next.js production build check (test placeholders only)
+        env:
+          STRIPE_SECRET_KEY: sk_test_ci_placeholder_not_real
+          NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: pk_test_ci_placeholder_not_real
+          NEXTAUTH_SECRET: ci-placeholder-secret-not-for-production
+          NEXTAUTH_URL: http://127.0.0.1:3000
+          GITHUB_CLIENT_ID: ci-placeholder
+          GITHUB_CLIENT_SECRET: ci-placeholder
+        run: npm run build
